@@ -1,0 +1,315 @@
+
+{% extends "base.html" %}
+
+{% block title %}SignalLab | Home{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+
+<section class="home-hero">
+
+    <div class="hero-copy">
+
+        <div class="eyebrow">LINEAR ALGEBRA × SIGNALS</div>
+
+        <h1>
+            Welcome to <span class="gradient-text">SignalLab.</span>
+        </h1>
+
+        <p>
+            A mathematical workspace for signal generation,
+            approximation, error analysis and orthogonality,
+            built with Linear Algebra.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/generator" class="btn">
+                Start Experimenting →
+            </a>
+
+            <a href="/theory" class="btn secondary-btn">
+                Explore the Theory
+            </a>
+        </div>
+
+    </div>
+
+
+    <!-- DECORATIVE WAVEFORM -->
+
+    <div class="hero-wave">
+
+        <svg viewBox="0 0 560 220"
+             xmlns="http://www.w3.org/2000/svg"
+             role="img"
+             aria-label="Decorative purple and cyan waveform">
+
+            <defs>
+
+                <linearGradient id="waveGradient"
+                                x1="0%" y1="0%"
+                                x2="100%" y2="0%">
+
+                    <stop offset="0%" stop-color="#9B42F5"/>
+                    <stop offset="48%" stop-color="#B76AFF"/>
+                    <stop offset="100%" stop-color="#19DDF2"/>
+
+                </linearGradient>
+
+                <filter id="waveGlow"
+                        x="-50%" y="-50%"
+                        width="200%" height="200%">
+
+                    <feGaussianBlur stdDeviation="7"
+                                    result="blur"/>
+
+                    <feMerge>
+                        <feMergeNode in="blur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+
+                </filter>
+
+            </defs>
+
+            <path
+                d="M5 115
+                   C55 115 60 70 105 75
+                   C145 80 155 145 195 130
+                   C235 115 240 10 295 18
+                   C350 26 350 200 405 190
+                   C450 180 455 70 500 48
+                   C525 35 540 85 555 95"
+
+                fill="none"
+                stroke="url(#waveGradient)"
+                stroke-width="4"
+                stroke-linecap="round"
+                filter="url(#waveGlow)"
+            />
+
+            <path
+                d="M5 115
+                   C55 115 60 70 105 75
+                   C145 80 155 145 195 130
+                   C235 115 240 10 295 18
+                   C350 26 350 200 405 190
+                   C450 180 455 70 500 48
+                   C525 35 540 85 555 95"
+
+                fill="none"
+                stroke="url(#waveGradient)"
+                stroke-width="2.5"
+                stroke-linecap="round"
+            />
+
+        </svg>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURE CARDS -->
+
+<section class="home-workspace">
+
+    <div class="eyebrow">YOUR WORKSPACE</div>
+
+    <h2>Explore Your Mathematical Tools</h2>
+
+    <p class="workspace-description">
+        Everything you need to generate, reconstruct
+        and analyze signals.
+    </p>
+
+
+    <div class="home-feature-grid">
+
+        <a href="/generator"
+           class="home-feature-card card-purple">
+
+            <div class="home-card-icon">∿</div>
+
+            <div class="home-card-content">
+
+                <h3>Signal Generator</h3>
+
+                <p>
+                    Create square waves, sawtooth waves
+                    or upload CSV signals.
+                </p>
+
+            </div>
+
+            <span class="card-arrow">→</span>
+
+        </a>
+
+
+        <a href="/lab"
+           class="home-feature-card card-cyan">
+
+            <div class="home-card-icon">◈</div>
+
+            <div class="home-card-content">
+
+                <h3>Approximation Lab</h3>
+
+                <p>
+                    Reconstruct signals using Fourier
+                    and Legendre bases.
+                </p>
+
+            </div>
+
+            <span class="card-arrow">→</span>
+
+        </a>
+
+
+        <a href="/error"
+           class="home-feature-card card-orange">
+
+            <div class="home-card-icon">▥</div>
+
+            <div class="home-card-content">
+
+                <h3>Error Analysis</h3>
+
+                <p>
+                    Compare approximation accuracy
+                    using RMSE.
+                </p>
+
+            </div>
+
+            <span class="card-arrow">→</span>
+
+        </a>
+
+
+        <a href="/orthogonality"
+           class="home-feature-card card-yellow">
+
+            <div class="home-card-icon">◎</div>
+
+            <div class="home-card-content">
+
+                <h3>Orthogonality</h3>
+
+                <p>
+                    Check inner products and explore
+                    the Gram-Schmidt process.
+                </p>
+
+            </div>
+
+            <span class="card-arrow">→</span>
+
+        </a>
+
+
+        <a href="/theory"
+           class="home-feature-card card-pink">
+
+            <div class="home-card-icon">∑</div>
+
+            <div class="home-card-content">
+
+                <h3>Theory</h3>
+
+                <p>
+                    Learn key concepts, formulas
+                    and real-life applications.
+                </p>
+
+            </div>
+
+            <span class="card-arrow">→</span>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- MATHEMATICAL INSIGHT BANNER -->
+
+<section class="home-insight-banner">
+
+    <div class="insight-visual">
+
+        <div class="mini-graph-window">
+
+            <div class="graph-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <svg viewBox="0 0 260 130"
+                 xmlns="http://www.w3.org/2000/svg">
+
+                <defs>
+
+                    <linearGradient id="miniWave"
+                                    x1="0%" y1="0%"
+                                    x2="100%" y2="0%">
+
+                        <stop offset="0%" stop-color="#A34CFF"/>
+                        <stop offset="100%" stop-color="#20DDF2"/>
+
+                    </linearGradient>
+
+                </defs>
+
+                <path d="M8 65
+                         C35 65 38 15 65 20
+                         S95 110 125 90
+                         S160 5 185 20
+                         S220 115 250 70"
+
+                      fill="none"
+                      stroke="url(#miniWave)"
+                      stroke-width="4"
+                      stroke-linecap="round"/>
+
+                <path d="M8 80 Q65 75 125 80 T250 75"
+                      fill="none"
+                      stroke="#20DDF2"
+                      stroke-width="1.5"
+                      opacity=".55"/>
+
+            </svg>
+
+        </div>
+
+    </div>
+
+
+    <div class="insight-divider"></div>
+
+
+    <div class="insight-content">
+
+        <div class="eyebrow">THE BIGGER PICTURE</div>
+
+        <h2>
+            From Mathematical Theory to Real Signals.
+        </h2>
+
+        <p>
+            Use orthogonal bases, projections and approximation
+            to understand how complex signals can be represented
+            and reconstructed.
+        </p>
+
+    </div>
+
+</section>
+
+
+{% endblock %}

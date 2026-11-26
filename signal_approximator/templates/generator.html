@@ -1,0 +1,229 @@
+
+{% extends "base.html" %}
+
+{% block title %}Signal Generator | SignalLab{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HEADING -->
+
+<div class="page-heading">
+    <div class="eyebrow">SIGNAL WORKSPACE / GENERATOR</div>
+
+    <h1>
+        Signal <span class="gradient-text">Generator.</span>
+    </h1>
+
+    <p>
+        Create mathematical waveforms or upload your own recorded signals.
+        Experiment with different parameters and visualize your results.
+    </p>
+</div>
+
+<p id="msg"></p>
+
+
+<!-- GENERATOR LAYOUT -->
+
+<div class="generator-layout">
+
+    <!-- LEFT: SIGNAL CONTROLS -->
+
+    <section class="generator-panel">
+
+        <div class="panel-heading">
+            <div class="feature-icon">∿</div>
+            <div>
+                <h2>Configure Your Signal</h2>
+                <p>Customize your waveform parameters.</p>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="eyebrow">WAVEFORM SETTINGS</div>
+
+        <div class="generator-fields">
+
+            <label>
+                Signal Type
+                <select id="type">
+                    <option value="square">Square Wave</option>
+                    <option value="sawtooth">Sawtooth Wave</option>
+                </select>
+                <small>Choose the waveform to generate.</small>
+            </label>
+
+            <label>
+                Amplitude
+                <input id="amp" type="number" value="1" step="0.5">
+                <small>Controls the height of the signal.</small>
+            </label>
+
+            <label>
+                Frequency
+                <input id="freq" type="number" value="1" min="0.5" max="20" step="0.5">
+                <small>Cycles over the interval [-π, π].</small>
+            </label>
+
+        </div>
+
+        <button id="gen" class="generate-button">
+            Generate Signal →
+        </button>
+
+        <div class="info-note">
+            <span>✦</span>
+            Your generated signal will be saved and available
+            in the Approximation Lab and Error Analysis.
+        </div>
+
+    </section>
+
+
+    <!-- RIGHT: CSV UPLOAD -->
+
+    <section class="generator-panel upload-panel">
+
+        <div class="panel-heading">
+            <div class="feature-icon cyan-icon">⇧</div>
+            <div>
+                <h2>Upload Your Signal</h2>
+                <p>Import recorded data from a CSV file.</p>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="eyebrow">DATA IMPORT</div>
+
+        <div class="upload-area">
+            <div class="upload-symbol">⇧</div>
+
+            <h3>Upload CSV File</h3>
+
+            <p>
+                Select a CSV file containing one sample per line
+                or time and value columns.
+            </p>
+
+            <label class="file-label">
+                Choose CSV File
+                <input id="file" type="file" accept=".csv">
+            </label>
+
+            <small>Supported format: .csv</small>
+        </div>
+
+        <button id="up" class="upload-button">
+            Upload Signal →
+        </button>
+
+        <div class="info-note">
+            <span>✦</span>
+            Uploaded signals are resampled to 4001 points
+            and saved for further analysis.
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- GRAPH SECTION -->
+
+<section class="visual-panel">
+
+    <div class="visual-heading">
+        <div>
+            <div class="eyebrow">LIVE VISUALIZATION</div>
+            <h2>Waveform Preview</h2>
+            <p>Your generated or uploaded signal appears here.</p>
+        </div>
+
+        <div class="live-indicator">
+            <span class="status-dot"></span>
+            Visualization
+        </div>
+    </div>
+
+    <div id="p" class="signal-plot">
+        <div class="empty-plot">
+            <div class="empty-wave">〰</div>
+            <h3>Your waveform will appear here</h3>
+            <p>Generate a signal or upload a CSV file to get started.</p>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- NEXT STEP -->
+
+<section class="next-step-panel">
+
+    <div>
+        <div class="eyebrow">WHAT'S NEXT?</div>
+        <h2>Ready to reconstruct your signal?</h2>
+        <p>
+            Take your generated signal to the Approximation Lab.
+            Explore Fourier and Legendre basis functions and
+            compare the reconstructed waveform.
+        </p>
+    </div>
+
+    <a href="/lab" class="btn">Open Approximation Lab →</a>
+
+</section>
+
+{% endblock %}
+
+
+{% block script %}
+
+<script>
+
+const show = (d, t) => plot("p", [{x: d.t, y: d.y}], t);
+
+$("gen").onclick = wrapAsync(async () => {
+
+    const d = await api("/api/signals/generate", {
+        type: $("type").value,
+        amplitude: $("amp").value,
+        frequency: $("freq").value
+    });
+
+    localStorage.setItem("sid", d.signal_id);
+
+    show(d, "Generated signal");
+
+});
+
+$("up").onclick = wrapAsync(async () => {
+
+    const f = $("file").files[0];
+
+    if (!f) throw new Error("Choose a CSV file first.");
+
+    const fd = new FormData();
+
+    fd.append("file", f);
+
+    const r = await fetch("/api/signals/upload", {
+        method: "POST",
+        body: fd
+    });
+
+    const d = await r.json();
+
+    if (!r.ok) throw new Error(d.error);
+
+    localStorage.setItem("sid", d.signal_id);
+
+    show(d, "Uploaded signal (resampled to 4001 points)");
+
+});
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,314 @@
+
+{% extends "base.html" %}
+
+{% block title %}Approximation Lab | SignalLab{% endblock %}
+
+{% block content %}
+
+<!-- PAGE INTRODUCTION -->
+
+<div class="page-heading">
+    <div class="eyebrow">SIGNAL WORKSPACE / APPROXIMATION LAB</div>
+
+    <h1>
+        Approximation <span class="gradient-text">Lab.</span>
+    </h1>
+
+    <p>
+        Reconstruct complex signals using orthogonal basis functions.
+        Explore Fourier and Legendre approximations and discover
+        how increasing the number of terms improves accuracy.
+    </p>
+</div>
+
+<p id="msg"></p>
+
+
+<!-- CONTROL PANEL -->
+
+<section class="lab-control-panel">
+
+    <div class="panel-heading">
+        <div class="feature-icon">◈</div>
+        <div>
+            <h2>Experiment Configuration</h2>
+            <p>Choose your signal, basis and approximation complexity.</p>
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="lab-select-grid">
+
+        <label>
+            Select Signal
+            <select id="sig"></select>
+            <small>Choose a previously generated or uploaded signal.</small>
+        </label>
+
+        <label>
+            Mathematical Basis
+            <select id="basis">
+                <option value="fourier">Fourier Basis</option>
+                <option value="legendre">Legendre Polynomial Basis</option>
+            </select>
+            <small>Choose the functions used for reconstruction.</small>
+        </label>
+
+    </div>
+
+    <div class="term-control">
+
+        <div class="term-heading">
+            <div>
+                <div class="eyebrow">APPROXIMATION COMPLEXITY</div>
+                <h3>Number of Terms (k)</h3>
+            </div>
+
+            <div class="term-value">
+                <span id="kv">5</span>
+                <small>TERMS</small>
+            </div>
+        </div>
+
+        <input id="k" type="range" min="1" max="50" value="5">
+
+        <div class="range-labels">
+            <span>1 term</span>
+            <span>50 terms</span>
+        </div>
+
+    </div>
+
+    <button id="go" class="generate-button">
+        Calculate Approximation →
+    </button>
+
+    <div class="info-note">
+        <span>✦</span>
+        Adjust the slider to see how additional basis functions
+        change the reconstructed signal and approximation error.
+    </div>
+
+</section>
+
+
+<!-- RESULTS SUMMARY -->
+
+<div class="eyebrow results-eyebrow">MATHEMATICAL RESULTS</div>
+
+<div class="results-heading">
+    <h2>Reconstruction Analysis</h2>
+    <p>Compare the original function with its mathematical approximation.</p>
+</div>
+
+
+<!-- RMSE CARD -->
+
+<div class="metric-card">
+    <div class="metric-icon">Δ</div>
+
+    <div>
+        <div class="eyebrow">ROOT MEAN SQUARE ERROR</div>
+        <div class="metric-value" id="rm">Waiting for calculation...</div>
+        <small>Lower RMSE indicates a closer approximation.</small>
+    </div>
+</div>
+
+<!-- LIVE EXPERIMENT SUMMARY -->
+
+<div class="experiment-summary">
+
+    <div class="summary-item">
+        <span class="eyebrow">SELECTED BASIS</span>
+        <strong id="basisInfo">Fourier Basis</strong>
+    </div>
+
+    <div class="summary-item">
+        <span class="eyebrow">APPROXIMATION TERMS</span>
+        <strong id="termsInfo">5</strong>
+    </div>
+
+    <div class="summary-item">
+        <span class="eyebrow">CALCULATION STATUS</span>
+        <strong id="statusInfo">Ready</strong>
+    </div>
+
+</div>
+
+
+<!-- GRAPH GRID -->
+
+<div class="lab-graph-grid">
+
+    <section class="visual-panel">
+        <div class="eyebrow">01 / INPUT</div>
+        <h3>Original Signal</h3>
+        <p>The signal selected for reconstruction.</p>
+        <div id="p1" class="lab-plot"></div>
+    </section>
+
+    <section class="visual-panel">
+        <div class="eyebrow">02 / RECONSTRUCTION</div>
+        <h3>Approximation vs Original</h3>
+        <p>Compare the reconstructed and original signals.</p>
+        <div id="p2" class="lab-plot"></div>
+    </section>
+
+    <section class="visual-panel graph-full">
+        <div class="eyebrow">03 / DIFFERENCE</div>
+        <h3>Approximation Error</h3>
+        <p>Observe the difference between f(x) and fₖ(x).</p>
+        <div id="p3" class="lab-plot"></div>
+    </section>
+
+</div>
+
+
+<!-- COEFFICIENT TABLE -->
+
+<section class="coefficient-panel">
+
+    <div class="eyebrow">COEFFICIENT ANALYSIS</div>
+
+    <h2>Numerical Coefficients</h2>
+
+    <p>
+        Examine the inner products, projection coefficients
+        and contribution ranking of each basis function.
+    </p>
+
+    <div id="coef"></div>
+
+    <div class="info-note">
+        <span>✦</span>
+        The approximation uses the first k functions in basis order.
+        The rank column shows which terms contribute most based
+        on the absolute value of their coefficients.
+    </div>
+
+</section>
+
+
+<!-- MATHEMATICAL INSIGHT -->
+
+<section class="next-step-panel">
+
+    <div>
+        <div class="eyebrow">MATHEMATICAL INSIGHT</div>
+        <h2>More terms. Better reconstruction.</h2>
+
+        <p>
+            An approximation is formed by combining basis functions
+            with their projection coefficients. Increasing k allows
+            the reconstruction to capture more details of the
+            original signal.
+        </p>
+    </div>
+
+    <a href="/error" class="btn">Explore Error Analysis →</a>
+
+</section>
+
+{% endblock %}
+
+
+{% block script %}
+
+<script>
+
+async function run(save) {
+
+    const d = await api("/api/approximate", {
+        signal_id: +$("sig").value,
+        basis: $("basis").value,
+        k: +$("k").value,
+        save
+    });
+
+    plot(
+        "p1",
+        [{x: d.t, y: d.original, name: "Original"}],
+        "Original Signal"
+    );
+
+    plot(
+        "p2",
+        [
+            {
+                x: d.t,
+                y: d.original,
+                name: "Original",
+                line: {color: "#A995FF", width: 2}
+            },
+            {
+                x: d.t,
+                y: d.approximation,
+                name: "Approximation",
+                line: {color: "#27D7F2", width: 3}
+            }
+        ],
+        `Approximation (k = ${$("k").value})`
+    );
+
+    plot(
+        "p3",
+        [
+            {
+                x: d.t,
+                y: d.error,
+                name: "Error",
+                line: {color: "#E56BC4", width: 2}
+            }
+        ],
+        "Error f(x) − fₖ(x)"
+    );
+
+    $("rm").textContent = "RMSE = " + fmt(d.rmse);
+
+    $("coef").innerHTML = table(
+        ["i", "Basis function gᵢ", "⟨f, gᵢ⟩", "cᵢ", "Rank by |cᵢ|"],
+        d.names.map((n, i) => [
+            i + 1,
+            n,
+            fmt(d.inner_products[i]),
+            fmt(d.coefficients[i]),
+            d.rank[i]
+        ])
+    );
+}
+
+
+let timer;
+
+const auto = wrapAsync(() => run(false));
+
+$("k").oninput = () => {
+
+    $("kv").textContent = $("k").value;
+
+    clearTimeout(timer);
+
+    timer = setTimeout(auto, 150);
+};
+
+
+$("basis").onchange = $("sig").onchange = () => {
+
+    localStorage.setItem("sid", $("sig").value);
+
+    auto();
+
+};
+
+
+$("go").onclick = wrapAsync(() => run(true));
+
+
+loadSignals($("sig")).then(auto).catch(e => {
+    $("msg").textContent = e.message;
+});
+
+</script>
+
+{% endblock %}

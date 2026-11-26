@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090D1B">
+
+    <title>{% block title %}SignalLab | Scientific Workspace{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <a href="/" class="sidebar-brand">
+            <span class="brand-wave">∿</span>
+            <span>Signal<span class="brand-highlight">Lab.</span></span>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="/"
+               class="{% if request.path == '/' %}active{% endif %}">
+                <span class="nav-icon">⌂</span>
+                Home
+            </a>
+
+            <a href="/generator"
+               class="{% if request.path == '/generator' %}active{% endif %}">
+                <span class="nav-icon">∿</span>
+                Signal Generator
+            </a>
+
+            <a href="/lab"
+               class="{% if request.path == '/lab' %}active{% endif %}">
+                <span class="nav-icon">◈</span>
+                Approximation Lab
+            </a>
+
+            <a href="/error"
+               class="{% if request.path == '/error' %}active{% endif %}">
+                <span class="nav-icon">▥</span>
+                Error Analysis
+            </a>
+
+            <a href="/orthogonality"
+               class="{% if request.path == '/orthogonality' %}active{% endif %}">
+                <span class="nav-icon">◎</span>
+                Orthogonality
+            </a>
+
+            <a href="/theory"
+               class="{% if request.path == '/theory' %}active{% endif %}">
+                <span class="nav-icon">▤</span>
+                Theory
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-wave">〰</div>
+            <h4>Explore. Approximate.</h4>
+            <p>Analyze. Understand.</p>
+            <span class="version-tag">SIGNAL LAB · V1.0</span>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN APPLICATION -->
+
+    <div class="main-area">
+
+        <!-- TOP HEADER -->
+
+        <header class="top-header">
+
+            <div class="search-box">
+                <span>⌕</span>
+                <input
+                    type="search"
+                    id="globalSearch"
+                    placeholder="Search experiments, signals, theory..."
+                    aria-label="Search experiments"
+                >
+            </div>
+
+            <div class="header-actions">
+                <span class="header-status">
+                    <span class="status-dot"></span>
+                    Scientific Workspace
+                </span>
+                <div class="profile-icon">S</div>
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+
+        <main class="page-container">
+
+            {% block content %}
+            {% endblock %}
+
+        </main>
+
+
+        <!-- FOOTER -->
+
+        <footer class="site-footer">
+            <span>∿ SignalLab.</span>
+            <p>Explore signals. Discover mathematics. Understand approximation.</p>
+            <small>Signal and Function Approximator · Linear Algebra Project</small>
+        </footer>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+
+{% block script %}
+{% endblock %}
+
+</body>
+</html>

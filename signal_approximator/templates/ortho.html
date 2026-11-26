@@ -1,0 +1,366 @@
+
+{% extends "base.html" %}
+
+{% block title %}Orthogonality Checker | SignalLab{% endblock %}
+
+{% block content %}
+
+<!-- PAGE INTRODUCTION -->
+
+<div class="page-heading">
+    <div class="eyebrow">SIGNAL WORKSPACE / ORTHOGONALITY</div>
+
+    <h1>
+        Orthogonality <span class="gradient-text">Lab.</span>
+    </h1>
+
+    <p>
+        Investigate orthogonal basis functions using numerical
+        inner products and explore the Gram-Schmidt
+        orthogonalization process.
+    </p>
+</div>
+
+<p id="msg"></p>
+
+
+<!-- ORTHOGONALITY CONFIGURATION -->
+
+<section class="ortho-control-panel">
+
+    <div class="panel-heading">
+        <div class="feature-icon">◎</div>
+        <div>
+            <h2>Orthogonality Configuration</h2>
+            <p>Choose a mathematical basis and numerical tolerance.</p>
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="ortho-fields">
+
+        <label>
+            Mathematical Basis
+
+            <select id="basis">
+                <option value="fourier">Fourier on [-π, π]</option>
+                <option value="legendre">Legendre on [-1, 1]</option>
+            </select>
+
+            <small>Select the family of basis functions.</small>
+        </label>
+
+        <label>
+            Number of Functions
+
+            <input id="n" type="number" min="2" max="12" value="6">
+
+            <small>Choose between 2 and 12 functions.</small>
+        </label>
+
+        <label>
+            Relative Tolerance
+
+            <input id="tol" type="number" value="0.001" step="0.0001">
+
+            <small>Controls the numerical orthogonality test.</small>
+        </label>
+
+    </div>
+
+    <button id="go" class="generate-button">
+        Calculate Inner Products →
+    </button>
+
+    <div class="info-note">
+        <span>✦</span>
+        Two functions are numerically orthogonal when their
+        inner product is sufficiently close to zero under
+        the selected tolerance.
+    </div>
+
+</section>
+
+
+<!-- ORTHOGONALITY RESULTS -->
+
+<div class="eyebrow results-eyebrow">NUMERICAL INVESTIGATION</div>
+
+<div class="results-heading">
+    <h2>Orthogonality Results</h2>
+    <p>Examine the inner products and relationships between basis functions.</p>
+</div>
+
+
+<section class="ortho-result-panel">
+
+    <div class="eyebrow">ORTHOGONALITY STATUS</div>
+
+    <div id="res" class="ortho-status">
+        Run the calculation to see the orthogonality results.
+    </div>
+
+</section>
+
+
+<!-- INNER PRODUCT MATRIX -->
+
+<section class="coefficient-panel">
+
+    <div class="eyebrow">MATRIX VISUALIZATION</div>
+
+    <h2>Inner Product Matrix</h2>
+
+    <p>
+        Each matrix entry represents the inner product
+        between a pair of basis functions.
+    </p>
+
+    <div class="matrix-explanation">
+        <div class="matrix-symbol">⟨gᵢ, gⱼ⟩</div>
+
+        <div>
+            <b>How to interpret the matrix</b>
+            <p>
+                Off-diagonal values close to zero indicate
+                orthogonality. Diagonal values represent the
+                squared norms of the individual functions.
+            </p>
+        </div>
+    </div>
+
+    <div id="m">
+        <p>Calculate inner products to display the matrix.</p>
+    </div>
+
+</section>
+
+
+<!-- PAIRWISE CHECK -->
+
+<section class="coefficient-panel">
+
+    <div class="eyebrow">PAIRWISE VERIFICATION</div>
+
+    <h2>Function Pair Comparison</h2>
+
+    <p>
+        Check whether each distinct pair of functions
+        satisfies the numerical orthogonality condition.
+    </p>
+
+    <div id="pairs">
+        <p>Pairwise results will appear after calculation.</p>
+    </div>
+
+</section>
+
+
+<!-- GRAM SCHMIDT -->
+
+<div class="eyebrow results-eyebrow">ORTHOGONALIZATION WORKSPACE</div>
+
+<div class="results-heading">
+    <h2>Gram-Schmidt Demonstration</h2>
+
+    <p>
+        Transform the polynomial sequence into an
+        orthogonal family using the Gram-Schmidt process.
+    </p>
+</div>
+
+
+<section class="gram-panel">
+
+    <div class="panel-heading">
+        <div class="feature-icon cyan-icon">∑</div>
+
+        <div>
+            <h2>Polynomial Orthogonalization</h2>
+            <p>Start with 1, x, x², x³, ... on [-1, 1].</p>
+        </div>
+    </div>
+
+    <hr>
+
+    <label>
+        Number of Polynomials
+
+        <input id="gn" type="number" min="2" max="8" value="5">
+
+        <small>Choose between 2 and 8 polynomials.</small>
+    </label>
+
+    <button id="gs" class="generate-button">
+        Run Gram-Schmidt →
+    </button>
+
+</section>
+
+
+<!-- GRAM SCHMIDT RESULTS -->
+
+<section class="coefficient-panel">
+
+    <div class="eyebrow">ORTHOGONAL POLYNOMIALS</div>
+
+    <h2>Polynomial Results</h2>
+
+    <p>
+        View the resulting orthogonal polynomials and
+        their scaling factors.
+    </p>
+
+    <div id="gres">
+        <p>Run Gram-Schmidt to display polynomial results.</p>
+    </div>
+
+</section>
+
+
+<!-- GRAM SCHMIDT GRAPH -->
+
+<section class="visual-panel">
+
+    <div class="eyebrow">POLYNOMIAL VISUALIZATION</div>
+
+    <h2>Gram-Schmidt Polynomial Curves</h2>
+
+    <p>Visualize the resulting monic orthogonal polynomials.</p>
+
+    <div id="gp" class="gram-plot">
+        <div class="empty-plot">
+            <div class="empty-wave">∿</div>
+            <h3>Polynomial curves will appear here</h3>
+            <p>Run Gram-Schmidt to visualize the results.</p>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- THEORY INSIGHT -->
+
+<section class="next-step-panel">
+
+    <div>
+        <div class="eyebrow">MATHEMATICAL INSIGHT</div>
+
+        <h2>Why is orthogonality important?</h2>
+
+        <p>
+            Orthogonal basis functions allow a signal to be
+            decomposed into independent components. This makes
+            projection coefficients easier to calculate and
+            helps construct accurate approximations.
+        </p>
+    </div>
+
+    <a href="/theory" class="btn">Explore the Theory →</a>
+
+</section>
+
+
+{% endblock %}
+
+
+{% block script %}
+
+<script>
+
+// NUMERICAL ORTHOGONALITY CHECKER
+
+$("go").onclick = wrapAsync(async () => {
+
+    const d = await api("/api/orthogonality", {
+        basis: $("basis").value,
+        n: +$("n").value,
+        tol: +$("tol").value
+    });
+
+    $("res").innerHTML =
+        (d.all_orthogonal
+            ? '<span class="ok">✓ All pairs are orthogonal</span>'
+            : '<span class="bad">✕ Some pairs are not orthogonal</span>')
+        +
+        (d.orthonormal
+            ? " — and orthonormal"
+            : " — orthogonal, but not orthonormal (diagonal ⟨gᵢ,gᵢ⟩ ≠ 1)");
+
+    $("m").innerHTML =
+        "<h3>Inner product matrix ⟨gᵢ, gⱼ⟩</h3>" +
+        table(
+            [""].concat(d.names),
+            d.matrix.map((r, i) => [
+                d.names[i]
+            ].concat(r.map(fmt)))
+        );
+
+    $("pairs").innerHTML =
+        "<h3>Pairs (i ≠ j)</h3>" +
+        table(
+            ["Function pair", "Inner product", "Status"],
+            d.pairs.map(p => [
+                p.pair,
+                fmt(p.inner),
+                status(p.ok)
+            ])
+        );
+
+});
+
+
+// GRAM-SCHMIDT PROCESS
+
+$("gs").onclick = wrapAsync(async () => {
+
+    const d = await api("/api/gram_schmidt", {
+        n: +$("gn").value
+    });
+
+    $("gres").innerHTML =
+        table(
+            ["i", "Orthogonal polynomial uᵢ(x)", "Scale to standard Pᵢ"],
+            d.polys.map((p, i) => [
+                i,
+                p,
+                fmt(d.scales[i])
+            ])
+        )
+
+        +
+
+        `<p class="difference-note">
+            Largest difference between scaled uᵢ and the
+            recurrence-based Legendre Pᵢ:
+            <b>${d.max_diff_vs_legendre.toExponential(2)}</b>
+        </p>`
+
+        +
+
+        "<h3>Inner products ⟨uᵢ, uⱼ⟩</h3>" +
+
+        table(
+            [""].concat(d.polys.map((_, i) => "u" + i)),
+            d.matrix.map((r, i) => [
+                "u" + i
+            ].concat(r.map(fmt)))
+        );
+
+
+    plot(
+        "gp",
+        d.curves.map((c, i) => ({
+            x: d.x,
+            y: c,
+            name: "u" + i
+        })),
+        "Gram-Schmidt polynomials (monic)"
+    );
+
+});
+
+</script>
+
+{% endblock %}

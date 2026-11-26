@@ -1,0 +1,341 @@
+
+{% extends "base.html" %}
+
+{% block title %}Mathematical Theory | SignalLab{% endblock %}
+
+{% block content %}
+
+<!-- PAGE INTRODUCTION -->
+
+<div class="page-heading">
+    <div class="eyebrow">SIGNAL WORKSPACE / KNOWLEDGE CENTER</div>
+
+    <h1>
+        Mathematical <span class="gradient-text">Theory.</span>
+    </h1>
+
+    <p>
+        Understand the linear algebra behind signal approximation.
+        Explore vector spaces, inner products, orthogonality,
+        projections, Fourier analysis and Gram-Schmidt.
+    </p>
+</div>
+
+
+<!-- THEORY INTRO -->
+
+<section class="theory-hero">
+
+    <div class="eyebrow">THE MATHEMATICS BEHIND SIGNALLAB</div>
+
+    <h2>From Functions to Signal Reconstruction.</h2>
+
+    <p>
+        Signal approximation uses mathematical building blocks
+        to represent complex functions. By combining basis
+        functions with suitable coefficients, we can reconstruct
+        a signal and measure how closely it matches the original.
+    </p>
+
+    <div class="theory-tags">
+        <span>Linear Algebra</span>
+        <span>Inner Products</span>
+        <span>Orthogonal Bases</span>
+        <span>Projection</span>
+    </div>
+
+</section>
+
+
+<!-- THEORY TOPICS -->
+
+<div class="eyebrow results-eyebrow">CORE CONCEPTS</div>
+
+<div class="results-heading">
+    <h2>Explore the Foundations</h2>
+    <p>Seven mathematical ideas that power signal approximation.</p>
+</div>
+
+
+<div class="theory-grid">
+
+    <!-- 1 -->
+
+    <section class="theory-card">
+
+        <div class="theory-number">01</div>
+
+        <div class="feature-icon">V</div>
+
+        <h2>Vector Spaces of Functions</h2>
+
+        <p>
+            Functions can be added and scaled, so they form
+            a vector space. A sampled signal is a long vector
+            of its values.
+        </p>
+
+        <div class="theory-insight">
+            <b>Key idea</b>
+            <p>A signal can be treated as a mathematical vector.</p>
+        </div>
+
+    </section>
+
+
+    <!-- 2 -->
+
+    <section class="theory-card">
+
+        <div class="theory-number">02</div>
+
+        <div class="feature-icon cyan-icon">⟨ ⟩</div>
+
+        <h2>Inner Product Spaces</h2>
+
+        <p>
+            The inner product measures how much two functions
+            overlap. The square root of the inner product
+            of a function with itself gives its length.
+        </p>
+
+        <div class="formula-card">
+            ⟨f, g⟩ = ∫ f(x)g(x) dx
+        </div>
+
+        <div class="theory-insight">
+            <b>Key idea</b>
+            <p>The inner product measures similarity between functions.</p>
+        </div>
+
+    </section>
+
+
+    <!-- 3 -->
+
+    <section class="theory-card">
+
+        <div class="theory-number">03</div>
+
+        <div class="feature-icon">⊥</div>
+
+        <h2>Orthogonality</h2>
+
+        <p>
+            Two functions are orthogonal when their
+            inner product is zero. Orthogonal means
+            perpendicular; orthonormal also means
+            each function has length one.
+        </p>
+
+        <div class="formula-card">
+            ⟨f, g⟩ = 0
+        </div>
+
+        <div class="theory-insight">
+            <b>Key idea</b>
+            <p>
+                Sines, cosines and Legendre polynomials are
+                orthogonal but not necessarily unit length.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- 4 -->
+
+    <section class="theory-card">
+
+        <div class="theory-number">04</div>
+
+        <div class="feature-icon cyan-icon">↗</div>
+
+        <h2>Orthogonal Projection</h2>
+
+        <p>
+            The closest point to a function f in the span
+            of the first k basis functions is its orthogonal
+            projection.
+        </p>
+
+        <div class="formula-card">
+            cᵢ = ⟨f, gᵢ⟩ / ⟨gᵢ, gᵢ⟩
+        </div>
+
+        <div class="theory-insight">
+            <b>Key idea</b>
+            <p>
+                The leftover approximation error is orthogonal
+                to every selected basis function.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- 5 -->
+
+    <section class="theory-card">
+
+        <div class="theory-number">05</div>
+
+        <div class="feature-icon">∿</div>
+
+        <h2>Fourier Analysis</h2>
+
+        <p>
+            On [-π, π], the functions 1, cos(nx) and sin(nx)
+            are mutually orthogonal. Periodic signals can
+            be represented as sums of these functions.
+        </p>
+
+        <div class="formula-card">
+            1, cos(nx), sin(nx)
+        </div>
+
+        <div class="theory-insight">
+            <b>Important observation</b>
+            <p>
+                Square waves converge slowly near jumps
+                and exhibit Gibbs overshoot.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- 6 -->
+
+    <section class="theory-card">
+
+        <div class="theory-number">06</div>
+
+        <div class="feature-icon cyan-icon">Pₙ</div>
+
+        <h2>Legendre Polynomials</h2>
+
+        <p>
+            Legendre polynomials are orthogonal on [-1, 1]
+            and are useful for representing smooth,
+            non-periodic signals.
+        </p>
+
+        <div class="formula-card">
+            (n+1)Pₙ₊₁ = (2n+1)xPₙ − nPₙ₋₁
+        </div>
+
+        <div class="theory-insight">
+            <b>Key idea</b>
+            <p>They are generated using a recurrence relation.</p>
+        </div>
+
+    </section>
+
+
+    <!-- 7 -->
+
+    <section class="theory-card theory-wide">
+
+        <div class="theory-number">07</div>
+
+        <div class="feature-icon">∑</div>
+
+        <h2>Gram-Schmidt Algorithm</h2>
+
+        <p>
+            Gram-Schmidt transforms independent vectors
+            into orthogonal ones. Each new vector is formed
+            by subtracting its projections onto the earlier
+            orthogonal results.
+        </p>
+
+        <div class="formula-card">
+            Start with 1, x, x², x³, ...
+        </div>
+
+        <div class="theory-insight">
+            <b>Connection to SignalLab</b>
+            <p>
+                Applied to the polynomial sequence, the process
+                gives the Legendre polynomials up to scaling.
+            </p>
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- APPLICATIONS -->
+
+<div class="eyebrow results-eyebrow">BEYOND MATHEMATICS</div>
+
+<div class="results-heading">
+    <h2>Real-World Applications</h2>
+    <p>Orthogonal projections and signal decomposition are used in many technologies.</p>
+</div>
+
+
+<div class="application-grid">
+
+    <section class="application-card">
+        <div class="application-icon">♫</div>
+        <h3>MP3 Compression</h3>
+        <p>
+            Keeps the largest frequency coefficients
+            and discards less significant components.
+        </p>
+    </section>
+
+    <section class="application-card">
+        <div class="application-icon">▧</div>
+        <h3>JPEG Compression</h3>
+        <p>
+            Projects image blocks onto cosine functions
+            and discards small coefficients.
+        </p>
+    </section>
+
+    <section class="application-card">
+        <div class="application-icon">⌁</div>
+        <h3>Radar Systems</h3>
+        <p>
+            Projects received echoes onto known waveforms
+            to detect targets.
+        </p>
+    </section>
+
+    <section class="application-card">
+        <div class="application-icon">✚</div>
+        <h3>Medical Imaging</h3>
+        <p>
+            MRI measures Fourier coefficients and
+            reconstructs images from them.
+        </p>
+    </section>
+
+</div>
+
+
+<!-- FINAL CTA -->
+
+<section class="theory-ending">
+
+    <div class="eyebrow">PUT THEORY INTO PRACTICE</div>
+
+    <h2>Now experiment with the mathematics.</h2>
+
+    <p>
+        Generate a signal, choose a basis, reconstruct it
+        and explore how mathematical projections work.
+    </p>
+
+    <div class="row">
+        <a href="/generator" class="btn">Generate a Signal →</a>
+        <a href="/lab" class="btn">Open Approximation Lab →</a>
+    </div>
+
+</section>
+
+{% endblock %}

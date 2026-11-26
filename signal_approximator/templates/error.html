@@ -1,0 +1,252 @@
+
+{% extends "base.html" %}
+
+{% block title %}Error Analysis | SignalLab{% endblock %}
+
+{% block content %}
+
+<!-- PAGE INTRODUCTION -->
+
+<div class="page-heading">
+    <div class="eyebrow">SIGNAL WORKSPACE / ERROR ANALYSIS</div>
+
+    <h1>
+        Error <span class="gradient-text">Analysis.</span>
+    </h1>
+
+    <p>
+        Measure reconstruction accuracy and compare Fourier
+        and Legendre approximations. Discover how approximation
+        error changes as the number of basis functions increases.
+    </p>
+</div>
+
+<p id="msg"></p>
+
+
+<!-- SIGNAL SELECTION -->
+
+<section class="error-control-panel">
+
+    <div class="panel-heading">
+        <div class="feature-icon">▥</div>
+        <div>
+            <h2>Analysis Configuration</h2>
+            <p>Select a signal to evaluate its approximation accuracy.</p>
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="error-select-row">
+
+        <label>
+            Select Signal
+            <select id="sig"></select>
+            <small>Choose a generated or uploaded signal.</small>
+        </label>
+
+        <button id="go" class="generate-button">
+            Analyse Error →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- MATHEMATICAL FORMULA -->
+
+<section class="formula-panel">
+
+    <div class="eyebrow">MATHEMATICAL DEFINITION</div>
+
+    <h2>Root Mean Square Error</h2>
+
+    <div class="formula-display">
+        RMSE = √ [ (1/N) Σ (f(xⱼ) − fₖ(xⱼ))² ]
+    </div>
+
+    <p>
+        RMSE measures the average magnitude of the difference
+        between the original signal and its reconstructed approximation.
+        A smaller value indicates a more accurate reconstruction.
+    </p>
+
+</section>
+
+
+<!-- RESULTS -->
+
+<div class="eyebrow results-eyebrow">PERFORMANCE COMPARISON</div>
+
+<div class="results-heading">
+    <h2>Approximation Accuracy</h2>
+    <p>Compare the RMSE performance of the two mathematical bases.</p>
+</div>
+
+
+<!-- GRAPH -->
+
+<section class="visual-panel error-graph-panel">
+
+    <div class="visual-heading">
+        <div>
+            <div class="eyebrow">ERROR CURVES</div>
+            <h2>RMSE vs Number of Terms</h2>
+            <p>Observe how error changes as k increases.</p>
+        </div>
+
+        <div class="legend-custom">
+            <span><i class="legend-dot purple-dot"></i> Fourier</span>
+            <span><i class="legend-dot cyan-dot"></i> Legendre</span>
+        </div>
+    </div>
+
+    <div id="p" class="error-plot">
+        <div class="empty-plot">
+            <div class="empty-wave">⌁</div>
+            <h3>Awaiting error analysis</h3>
+            <p>Select a signal and click Analyse Error.</p>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- CONCLUSION -->
+
+<section class="error-insight-panel">
+
+    <div class="metric-icon">✦</div>
+
+    <div>
+        <div class="eyebrow">ANALYSIS INSIGHT</div>
+        <h2>Best Performing Basis</h2>
+        <p id="w">
+            Run an error analysis to discover which basis
+            provides the lower error at the final tested term count.
+        </p>
+    </div>
+
+</section>
+
+
+<!-- DATA TABLE -->
+
+<section class="coefficient-panel">
+
+    <div class="eyebrow">DETAILED RESULTS</div>
+
+    <h2>Error Comparison Table</h2>
+
+    <p>
+        Numerical RMSE values for Fourier and Legendre
+        approximations at each tested number of terms.
+    </p>
+
+    <div id="t">
+        <p>Run an analysis to display the numerical results.</p>
+    </div>
+
+</section>
+
+
+<!-- NEXT STEP -->
+
+<section class="next-step-panel">
+
+    <div>
+        <div class="eyebrow">CONTINUE EXPLORING</div>
+        <h2>Understand why basis functions matter.</h2>
+
+        <p>
+            Explore inner products, orthogonality and
+            Gram-Schmidt orthogonalization.
+        </p>
+    </div>
+
+    <a href="/orthogonality" class="btn">
+        Explore Orthogonality →
+    </a>
+
+</section>
+
+{% endblock %}
+
+
+{% block script %}
+
+<script>
+
+$("go").onclick = wrapAsync(async () => {
+
+    const d = await api("/api/error_analysis", {
+        signal_id: +$("sig").value
+    });
+
+    plot(
+        "p",
+        [
+            {
+                x: d.ks,
+                y: d.curves.fourier,
+                name: "Fourier",
+                line: {
+                    color: "#A995FF",
+                    width: 3
+                }
+            },
+            {
+                x: d.ks,
+                y: d.curves.legendre,
+                name: "Legendre",
+                line: {
+                    color: "#27D7F2",
+                    width: 3
+                }
+            }
+        ],
+        "RMSE versus number of terms",
+        {
+            xaxis: {
+                title: "Number of terms (k)"
+            },
+            yaxis: {
+                title: "RMSE",
+                type: "log"
+            }
+        }
+    );
+
+    $("t").innerHTML = table(
+        [
+            "Number of terms (k)",
+            "Fourier RMSE",
+            "Legendre RMSE",
+            "Lower error"
+        ],
+        d.table.map(r => [
+            r.k,
+            fmt(r.fourier),
+            fmt(r.legendre),
+            r.fourier < r.legendre ? "Fourier" : "Legendre"
+        ])
+    );
+
+    const last = d.table[d.table.length - 1];
+
+    $("w").textContent =
+        `At k = ${last.k}: ${
+            last.fourier < last.legendre
+                ? "Fourier"
+                : "Legendre"
+        } fits this signal better.`;
+
+});
+
+loadSignals($("sig"));
+
+</script>
+
+{% endblock %}
